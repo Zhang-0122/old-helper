@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聆护 · 一键自检</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css?v=35" />
+  <style>
+    .diag-item { display: grid; gap: 6px; padding: 14px 16px; border-radius: 12px; border: 2px solid rgba(51,40,31,.12); background: var(--paper); }
+    .diag-item.ok { border-color: var(--jade); }
+    .diag-item.bad { border-color: var(--vermilion); }
+    .diag-name { font-weight: 700; font-size: 1.1rem; }
+    .diag-detail { color: var(--ink-soft); font-size: 0.95rem; }
+  </style>
+</head>
+<body data-page="diag">
+  <main class="page">
+    <header class="masthead">
+      <nav class="nav-links">
+        <a class="back-link" href="./index.html?v=35">返回</a>
+      </nav>
+      <div class="brand-lockup">
+        <div class="brand-pill">一键自检</div>
+        <div class="brand-rule" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <section class="module">
+      <div class="module-head">
+        <h2>三条链路自检</h2>
+        <p class="module-sub">点一下按钮,当场测:讯飞说话 → 讯飞听 → 大模型想。哪条断了直接现形。</p>
+      </div>
+      <article class="big-card">
+        <button class="btn btn-primary" id="runBtn" type="button">开始自检</button>
+        <div id="results"></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = (location.protocol === "file:" || location.port === "8900")
+      ? "http://127.0.0.1:8000" : location.origin;
+    document.getElementById("runBtn").addEventListener("click", async () => {
+      const box = document.getElementById("results");
+      box.innerHTML = '<p class="module-sub">正在测,大约需要十几秒……</p>';
+      try {
+        const res = await fetch(API_BASE + "/api/selftest", { headers: { "X-Api-Token": "xiangyin-demo-2026" } });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+        const r = data.report;
+        const lines = [
+          ["讯飞嘴巴(文字→语音)", r.tts, r.tts.ok ? `成功,耗时 ${r.tts.ms} 毫秒` : r.tts.error],
+          ["讯飞耳朵(语音→文字)", r.asr, r.asr.ok ? `成功,耗时 ${r.asr.ms} 毫秒,听到:「${r.asr.heard}」` : r.asr.error],
+          ["大模型大脑(DeepSeek)", r.llm, r.llm.ok ? `成功,首字 ${r.llm.first_token_ms} 毫秒,模型 ${r.llm.model}` : r.llm.error]
+        ];
+        box.innerHTML = lines.map(([name, item, detail]) => `
+          <div class="diag-item ${item.ok ? 'ok' : 'bad'}" style="margin-top:12px;">
+            <span class="diag-name">${item.ok ? '✅' : '❌'} ${name}</span>
+            <span class="diag-detail">${detail}</span>
+          </div>`).join("");
+      } catch (e) {
+        box.innerHTML = `<div class="diag-item bad" style="margin-top:12px;">
+          <span class="diag-name">❌ 连不上后厨</span>
+          <span class="diag-detail">${e.message}。请先双击「一键启动.bat」,黑窗口要开着。</span></div>`;
+      }
+    });
+  </script>
+</body>
+</html>

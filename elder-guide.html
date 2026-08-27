@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>就医指引 - 聆护</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css?v=35" />
+</head>
+<body data-page="elder-guide">
+  <main class="page">
+    <header class="masthead">
+      <nav class="nav-links">
+        <a class="back-link" href="./elder.html?v=35">返回</a>
+      </nav>
+      <div class="brand-lockup">
+        <div class="brand-pill">就医指引</div>
+        <div class="brand-rule" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <section class="module">
+      <div class="module-head">
+        <span class="kicker">叁 · 就医指引</span>
+        <h2>哪儿不舒服？挂哪个科、要带啥，都帮您理好</h2>
+      </div>
+
+      <article class="big-card guide-card">
+        <div class="guide-stage">
+          <div class="guide-input-wrap">
+            <textarea id="guideInput" aria-label="输入不舒服的症状" placeholder="比如：我头晕，胸口也有点闷"></textarea>
+            <button class="btn btn-jade" id="guideLiveSpeakBtn" type="button">按住说话</button>
+          </div>
+
+          <div class="guide-actions">
+            <button class="btn btn-primary" id="guideBuildBtn" type="button">生成指引</button>
+            <button class="btn btn-jade" id="guideSpeakBtn" type="button">再播一遍</button>
+            
+            
+          </div>
+
+          <div class="guide-actions">
+          </div>
+        </div>
+
+        <div class="guide-results">
+          <section class="guide-panel">
+            <h3 id="guideTriageTitle">分诊建议</h3>
+            <p id="guideTriageText">先输入症状，系统会告诉你该挂哪个科。</p>
+          </section>
+
+          <section class="guide-panel">
+            <h3>就医准备清单</h3>
+            <ul class="guide-list" id="guidePrepList"></ul>
+          </section>
+
+          <section class="guide-panel">
+            <h3>就诊流程播报</h3>
+            <ul class="guide-flow" id="guideFlowList"></ul>
+          </section>
+        </div>
+      </article>
+
+      <!-- 异地就医助手:大按钮一步步问,办的事项同步给子女端 -->
+      <article class="big-card remote-card">
+        <div class="card-head">
+          <span>异地就医助手</span>
+          <span class="card-mark" aria-hidden="true">异地</span>
+        </div>
+        <p class="child-note">人在外地要看病?一步步点,告诉您怎么办;要办的事会同步给子女。</p>
+        <div class="remote-start" id="remoteStart">
+          <button class="btn btn-jade" id="remoteStartBtn" type="button">我是在外地看病</button>
+        </div>
+
+        <div class="remote-steps" id="remoteSteps" hidden>
+          <div class="remote-step" id="remoteStep1">
+            <h4>第 1 步:医保在哪里参保?</h4>
+            <div class="remote-city">
+              <select id="fromProvince" aria-label="参保省份"></select>
+              <select id="fromCity" aria-label="参保城市"></select>
+            </div>
+            <button class="btn btn-primary remote-next" id="remoteNext1" type="button">下一步</button>
+          </div>
+
+          <div class="remote-step" id="remoteStep2" hidden>
+            <h4>第 2 步:准备去哪里看病?</h4>
+            <div class="remote-city">
+              <select id="toProvince" aria-label="就医省份"></select>
+              <select id="toCity" aria-label="就医城市"></select>
+            </div>
+            <button class="btn btn-primary remote-next" id="remoteNext2" type="button">下一步</button>
+          </div>
+
+          <div class="remote-step" id="remoteStep3" hidden>
+            <h4>第 3 步:是哪种情况?</h4>
+            <div class="remote-kind">
+              <button class="btn remote-kind-btn" data-kind="hospital" type="button">住院</button>
+              <button class="btn remote-kind-btn" data-kind="outpatient" type="button">普通门诊</button>
+              <button class="btn remote-kind-btn" data-kind="chronic" type="button">慢病长期看门诊</button>
+            </div>
+            <p class="risk-tip">如果是胸痛、说话不清、喘不上气等急症,先去医院急诊或拨打 120,不要先办这些手续。</p>
+          </div>
+
+          <div class="remote-result" id="remoteResult" hidden>
+            <h4 id="remoteTitle">异地就医提示</h4>
+            <ul class="guide-flow" id="remoteFlowList"></ul>
+            <div class="remote-status" id="remoteStatusBox" hidden>
+              <strong>子女办理进度</strong>
+              <span id="remoteStatusText">未开始</span>
+            </div>
+            <div class="remote-ai" id="remoteAiBox" hidden>
+              <strong>AI 提示</strong>
+              <p id="remoteAiText"></p>
+            </div>
+            <a class="btn btn-ghost" href="https://fuwu.nhsa.gov.cn" target="_blank" rel="noopener">查定点医院和结算政策(国家医保服务平台)</a>
+            <p class="risk-tip">以上流程供参考,以参保地和就医地最新医保政策、医院结算窗口确认为准。</p>
+            <div class="speak-row">
+              <button class="btn btn-primary" id="remoteSpeakBtn" type="button">普通话播报</button>
+              <button class="btn btn-jade" id="remoteSyncBtn" type="button">同步给子女</button>
+              <button class="btn btn-ghost" id="remoteAgainBtn" type="button">重新选</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./app.js?v=35"></script>
+</body>
+</html>

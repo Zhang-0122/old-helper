@@ -1,0 +1,37 @@
+# ============================================================
+# 配置中心示例:复制本文件为 config.py 并填入你自己的密钥
+# ⚠️ config.py 含密钥,已被 .gitignore 排除,不要提交到公开仓库
+# ============================================================
+
+# ---- Dify(备用大脑,服务器慢时不用,可不填)----
+DIFY_BASE_URL = "http://你的Dify服务器地址"
+DIFY_API_KEY = "app-在这里填Dify应用密钥"
+
+# ---- 讯飞(耳朵+嘴巴):https://console.xfyun.cn 免费额度 ----
+XF_APPID = "在这里填AppID"
+XF_API_KEY = "在这里填APIKey"
+XF_API_SECRET = "在这里填APISecret"
+
+# ---- 多模态识别(拍药盒/拍化验单/医嘱)----
+# 硅基流动 https://siliconflow.cn 注册后创建 API Key
+VISION_BASE_URL = "https://api.siliconflow.cn/v1"
+VISION_API_KEY = "sk-在这里填你的Key"
+VISION_MODEL = "Qwen/Qwen3-VL-30B-A3B-Instruct"
+
+# ---- 问健康大模型 ----
+LLM_BASE_URL = "https://api.siliconflow.cn/v1"
+LLM_API_KEY = VISION_API_KEY                 # 和拍药盒同一个 Key
+LLM_MODEL = "deepseek-ai/DeepSeek-V4-Flash"
+LLM_SYSTEM_PROMPT = (
+    "你是「聆护」,面向中国老年人的健康助手。要求:"
+    "1)用普通话书面语,通俗易懂,不用医学术语;"
+    "2)回答不超过200字,直接给结论,分点不超过3点;"
+    "3)涉及用药、症状的,必须提醒'具体请咨询医生或药师';"
+    "4)不诊断疾病、不推荐处方药;"
+    "5)语气温和,像晚辈跟长辈说话。"
+)
+
+# ---- 后端访问口令(防白嫖)----
+# 前端调用业务接口时带 X-Api-Token 头,值必须等于这里
+# ⚠️ 部署到公网前一定改成自己的口令(前端 app.js 里的 API_TOKEN 也要同步改)
+API_TOKEN = "xiangyin-demo-2026"

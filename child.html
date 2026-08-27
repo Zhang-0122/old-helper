@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>家人照护 - 聆护</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css?v=35" />
+</head>
+<body data-page="child">
+  <main class="page app-page">
+    <header class="masthead">
+      <nav class="nav-links">
+        <a class="back-link" href="./index.html?v=35">返回</a>
+      </nav>
+      <div class="brand-lockup">
+        <div class="brand-pill">家人照护</div>
+        <div class="brand-rule" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <section class="panel view is-active">
+      <div class="panel-heading">
+        <div class="panel-kicker">照护人补位</div>
+        <div class="panel-title">家里人不在，也能同步</div>
+      </div>
+
+      <div class="sos-banner" id="sosBanner" hidden>
+        <strong>紧急求助</strong>
+        <span id="sosLatest"></span>
+      </div>
+
+      <!-- 家庭绑定 -->
+      <article class="child-card family-card">
+        <div class="card-head">
+          <span>家庭绑定</span>
+          <span class="card-mark" aria-hidden="true">01</span>
+        </div>
+        <div id="familyBox">
+          <p class="child-note">开一个"家"，把家庭码告诉老人端，两边就能互相看见。</p>
+          <div class="form-grid">
+            <button class="primary-btn" id="familyCreateBtn" type="button">创建我的家</button>
+            <div class="join-row">
+              <input id="familyCodeInput" type="text" maxlength="6" placeholder="输入 6 位家庭码" />
+              <button class="ghost-btn" id="familyJoinBtn" type="button">凭码加入</button>
+            </div>
+          </div>
+        </div>
+        <div id="familyInfo" hidden>
+          <p class="child-note">已绑定家庭「<span id="familyName"></span>」</p>
+          <button class="primary-btn" id="familyLinkBtn" type="button">复制老人端链接</button>
+          <p class="child-note">把链接用微信发给老人，点开就自动绑定，不用输任何东西。家庭码：<span id="familyCode"></span></p>
+          <button class="ghost-btn" id="familyResetBtn" type="button">解除绑定</button>
+        </div>
+      </article>
+
+      <div class="stack-grid">
+        <!-- 药单管理 -->
+        <article class="child-card">
+          <div class="card-head">
+            <span>药单管理</span>
+            <span class="card-mark" aria-hidden="true">02</span>
+          </div>
+          <p class="child-note">手动补录药单；老人拍药盒生成的药也会出现在这里。</p>
+          <form class="form-grid" id="reminderForm">
+            <label>
+              <span class="field-label">药名</span>
+              <input name="name" type="text" placeholder="例如：阿司匹林肠溶片" />
+            </label>
+            <label>
+              <span class="field-label">时间</span>
+              <input name="time" type="time" />
+            </label>
+            <label>
+              <span class="field-label">剂量</span>
+              <input name="dose" type="text" placeholder="例如：1 片" />
+            </label>
+            <label>
+              <span class="field-label">备注</span>
+              <input name="note" type="text" placeholder="例如：饭后 30 分钟服用" />
+            </label>
+            <button class="primary-btn full" type="submit">保存提醒</button>
+          </form>
+          <div class="warn-card" id="childWarn" hidden></div>
+          <div class="saved-strip">
+            <span>已同步</span>
+            <span class="saved-count" id="reminderCount">0</span>
+            <button class="saved-open" type="button" id="savedOpenBtn">查看</button>
+          </div>
+          <article class="saved-drawer" id="savedDrawer" hidden>
+            <ul class="list" id="reminderList"></ul>
+          </article>
+        </article>
+
+        <!-- 医嘱执行计划:上传→识别→待确认→确认生效 -->
+        <article class="child-card plan-card">
+          <div class="card-head">
+            <span>医嘱执行计划</span>
+            <span class="card-mark" aria-hidden="true">03</span>
+          </div>
+          <p class="child-note">上传处方、病历、出院小结照片，AI 识别后先"待确认"，您核对无误点确认才生效。</p>
+          <div class="plan-upload-row">
+            <label class="btn btn-jade" for="orderInput">上传医嘱材料</label>
+            <input type="file" id="orderInput" accept="image/*" hidden />
+            <button class="btn btn-ghost" id="orderDemoBtn" type="button">试试示例处方</button>
+          </div>
+          <div class="lab-progress" id="orderProgress" hidden>AI 正在识别医嘱，请稍候……</div>
+          <p class="risk-tip">AI 仅帮助整理医嘱内容，具体用药请以医生处方和医护人员建议为准。识别不清的医嘱不会自动加入计划。</p>
+          <ul class="plan-list" id="planList"></ul>
+          <div class="empty" id="planEmpty" hidden>
+            <strong>还没有待确认的医嘱</strong>
+            <span>上传处方照片开始</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="stack-grid">
+        <!-- 今日执行情况 -->
+        <article class="child-card">
+          <div class="card-head">
+            <span>今日执行情况</span>
+            <span class="card-mark" aria-hidden="true">04</span>
+          </div>
+          <p class="child-note" id="todaySummary"></p>
+          <ul class="list" id="missedList"></ul>
+        </article>
+
+        <!-- 服药记录 -->
+        <article class="child-card">
+          <div class="card-head">
+            <span>服药记录</span>
+            <span class="card-mark" aria-hidden="true">05</span>
+          </div>
+          <p class="child-note">老人点「吃过了」，这里马上能看到。</p>
+          <ul class="list" id="recordList"></ul>
+          <div class="empty" id="recordEmpty" hidden>
+            <strong>还没有服药记录</strong>
+            <span>老人确认吃药后，会出现在这里</span>
+          </div>
+        </article>
+
+        <!-- 化验档案 -->
+        <article class="child-card">
+          <div class="card-head">
+            <span>化验档案</span>
+            <span class="card-mark" aria-hidden="true">06</span>
+          </div>
+          <p class="child-note">老人拍化验单识别出的指标，自动存进这里(带解读状态)。</p>
+          <ul class="list" id="labArchiveList"></ul>
+          <div class="empty" id="labArchiveEmpty" hidden>
+            <strong>还没有化验记录</strong>
+            <span>老人在「健康档案」拍化验单后，会出现在这里</span>
+          </div>
+        </article>
+
+        <!-- AI 问答记录 -->
+        <article class="child-card">
+          <div class="card-head">
+            <span>AI 问答记录</span>
+            <span class="card-mark" aria-hidden="true">08</span>
+          </div>
+          <p class="child-note">老人最近问了什么、AI 答了什么，这里都有留痕。</p>
+          <ul class="list" id="convList"></ul>
+          <div class="empty" id="convEmpty" hidden>
+            <strong>还没有问答记录</strong>
+            <span>老人在「问健康」提问后，会出现在这里</span>
+          </div>
+          <button class="ghost-btn" id="convClearBtn" type="button" style="margin-top:8px;">清空问答记录</button>
+        </article>
+      </div>
+
+      <!-- 医保与护理办理:异地就医/报销/长护险拆成任务,状态+步骤+留痕 -->
+      <article class="child-card">
+        <div class="card-head">
+          <span>医保与护理办理</span>
+          <span class="card-mark" aria-hidden="true">09</span>
+        </div>
+        <p class="child-note">异地就医、报销、长护险,拆成一步一步的任务;老人端「异地就医助手」同步过来的也会在这里。以当地最新医保政策为准。</p>
+        <div class="plan-upload-row">
+          <select id="medinsCat">
+            <option value="remote_medical">异地就医</option>
+            <option value="reimburse">报销办理</option>
+            <option value="care">长期护理保险</option>
+          </select>
+          <button class="btn btn-jade" id="medinsAddBtn" type="button">新建办理任务</button>
+          <button class="btn btn-ghost" id="medinsChecklistBtn" type="button">材料清单</button>
+        </div>
+        <input type="file" id="medinsFileInput" accept="image/*" hidden />
+        <ul class="medins-list" id="medinsList"></ul>
+        <div class="empty" id="medinsEmpty" hidden>
+          <strong>还没有办理任务</strong>
+          <span>新建一个,或等老人端异地就医助手同步过来</span>
+        </div>
+        <div class="medins-log" id="medinsLogBox" hidden>
+          <strong>办理记录(最近几条)</strong>
+          <ul id="medinsLogList"></ul>
+        </div>
+      </article>
+
+      <!-- 医保风险提醒:老人用医安心卫士识别的可疑信息汇总,高风险红条 -->
+      <article class="child-card">
+        <div class="card-head">
+          <span>医保风险提醒</span>
+          <span class="card-mark" aria-hidden="true">10</span>
+        </div>
+        <p class="child-note">老人用「医安心卫士」识别出的可疑信息在这里汇总;先处理高风险的,可标记已核实/确认为诈骗/误报。</p>
+        <div class="scam-banner" id="scamBanner" hidden>
+          <strong>有高风险记录待处理</strong>
+          <span id="scamBannerText"></span>
+        </div>
+        <ul class="scam-list" id="scamList"></ul>
+        <div class="empty" id="scamEmpty" hidden>
+          <strong>还没有风险记录</strong>
+          <span>老人在「医安心卫士」识别后,会出现在这里</span>
+        </div>
+      </article>
+
+      <!-- 健康指标(P1 简化版) -->
+      <article class="child-card">
+        <div class="card-head">
+          <span>健康指标速记</span>
+          <span class="card-mark" aria-hidden="true">07</span>
+        </div>
+        <form class="form-grid" id="metricForm">
+          <label>
+            <span class="field-label">指标</span>
+            <select name="name">
+              <option value="血压(收缩压)">血压(收缩压)</option>
+              <option value="血压(舒张压)">血压(舒张压)</option>
+              <option value="空腹血糖">空腹血糖</option>
+              <option value="餐后血糖">餐后血糖</option>
+              <option value="体重">体重</option>
+            </select>
+          </label>
+          <label>
+            <span class="field-label">数值</span>
+            <input name="value" type="number" step="0.1" placeholder="例如：128" />
+          </label>
+          <label>
+            <span class="field-label">单位</span>
+            <input name="unit" type="text" placeholder="例如：mmHg" />
+          </label>
+          <button class="primary-btn" type="submit">记一笔</button>
+        </form>
+        <ul class="list" id="metricList"></ul>
+        <button class="ghost-btn danger-btn" id="clearDataBtn" type="button" style="margin-top:12px;">一键清空所有健康数据</button>
+      </article>
+    </section>
+  </main>
+
+  <script src="./app.js?v=35"></script>
+</body>
+</html>

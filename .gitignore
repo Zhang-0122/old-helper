@@ -1,0 +1,13 @@
+# 密钥文件(含 Dify/讯飞/智谱 API Key)
+backend/config.py
+
+# 数据库与临时音频
+backend/xiangyin.db
+backend/tmp_audio/
+backend/__pycache__/
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db

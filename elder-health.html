@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>问健康 - 聆护</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css?v=35" />
+</head>
+<body data-page="elder-health">
+  <main class="page">
+    <header class="masthead">
+      <nav class="nav-links">
+        <a class="back-link" href="./elder.html?v=35">返回</a>
+      </nav>
+      <div class="brand-lockup">
+        <div class="brand-pill">问健康</div>
+        <div class="brand-rule" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <section class="module">
+      <div class="module-head">
+        <span class="kicker">贰 · 问健康</span>
+        <h2>想问啥，直接说</h2>
+        <p class="module-sub">说什么都行，AI 用大字和家乡话回答您</p>
+      </div>
+
+      <article class="big-card question-box">
+        <!-- 输入区:大输入框 + 说话/提问两个键放一起 -->
+        <div class="type-main">
+          <textarea id="questionInput" aria-label="输入问题" placeholder="想问啥问啥:吃药、养生、医保、天气、心事……"></textarea>
+          <div class="type-actions">
+            <button class="btn btn-jade" id="liveSpeakBtn" type="button">按住说话</button>
+            <button class="btn btn-primary" id="askBtn" type="button">提问</button>
+          </div>
+        </div>
+        <span class="mic-status" id="micStatus">按住「说话」按钮讲话，松开就发送，AI 自己会回答</span>
+
+        <!-- 对话框:你说的话和 AI 的回答都在这里 -->
+        <div class="answer-zone" id="answerZone">
+          <div class="chat-box" id="chatBox" aria-live="polite"></div>
+          <div class="speak-row">
+            <button class="btn btn-primary" id="speakBtn" type="button">
+              <span class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              再播一遍
+            </button>
+            <button class="btn btn-ghost" id="resetBtn" type="button">清空对话</button>
+          </div>
+          <p class="answer-disclaimer">以上内容仅供健康参考，不能替代执业医师诊断。紧急情况请立即拨打 120 或就医。</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./app.js?v=35"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>医安心卫士 - 聆护</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css?v=35" />
+</head>
+<body data-page="elder-scam">
+  <main class="page">
+    <header class="masthead">
+      <nav class="nav-links">
+        <a class="back-link" href="./elder.html?v=35">返回</a>
+      </nav>
+      <div class="brand-lockup">
+        <div class="brand-pill">医安心卫士</div>
+        <div class="brand-rule" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <section class="module">
+      <div class="module-head">
+        <span class="kicker">陆 · 医安心卫士</span>
+        <h2>收到陌生消息别慌，发来帮您看看</h2>
+        <p class="module-sub">医保诈骗、假通知、可疑短信，一看便知；拿不准的会提醒家人</p>
+      </div>
+
+      <article class="big-card scam-card">
+        <div class="scam-inputs">
+          <textarea id="scamText" aria-label="粘贴可疑消息" placeholder="把收到的短信、消息粘贴到这里，比如：您的医保账户异常，点击链接验证……"></textarea>
+          <div class="scam-row">
+            <button class="btn btn-primary" id="scamCheckBtn" type="button">帮我看看</button>
+            <label class="btn btn-ghost" for="scamPhotoInput">拍下短信截图</label>
+            <input type="file" id="scamPhotoInput" accept="image/*" capture="environment" hidden />
+            <button class="btn btn-jade" id="scamLiveSpeakBtn" type="button">按住说话</button>
+          </div>
+        </div>
+        <span class="mic-status" id="scamMicStatus">不会打字就按住「按住说话」，把收到的消息念给 AI 听</span>
+        <div class="scam-progress" id="scamProgress" hidden>AI 正在看，请稍候……</div>
+
+        <div class="scam-result" id="scamResult" hidden>
+          <div class="scam-risk" id="scamRisk">需要核实</div>
+          <div class="scam-part">
+            <strong>为什么可疑</strong>
+            <p id="scamWhy"></p>
+          </div>
+          <div class="scam-part">
+            <strong>现在不要做什么</strong>
+            <p id="scamDont"></p>
+          </div>
+          <div class="scam-part">
+            <strong>去哪里核实</strong>
+            <p id="scamVerify"></p>
+          </div>
+          <div class="speak-row">
+            <button class="btn btn-primary" id="scamSpeakBtn" type="button">普通话播报</button>
+            <button class="btn btn-jade" id="scamNotifyBtn" type="button">通知家人</button>
+          </div>
+        </div>
+
+        <p class="answer-disclaimer">本提示仅供防骗参考，不能替代公安机关。确认被骗请立即拨打 110 或反诈专线 96110。我们不收集银行卡密码、支付密码和验证码。</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="./app.js?v=35"></script>
+</body>
+</html>

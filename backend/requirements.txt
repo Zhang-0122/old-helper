@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+httpx
+websocket-client
+imageio-ffmpeg
+python-multipart
+pydantic
+aiofiles
+pillow
+pillow-heif

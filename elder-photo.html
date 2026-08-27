@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>拍药盒 - 聆护</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css?v=35" />
+</head>
+<body data-page="elder-photo">
+  <main class="page">
+    <header class="masthead">
+      <nav class="nav-links">
+        <a class="back-link" href="./elder.html?v=35">返回</a>
+      </nav>
+      <div class="brand-lockup">
+        <div class="brand-pill">拍药盒</div>
+        <div class="brand-rule" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <section class="module">
+      <div class="module-head">
+        <span class="kicker">壹 · 拍药盒</span>
+        <h2>拍一拍，药单自己长出来</h2>
+        <p class="module-sub">把药盒摆在一起拍清楚，AI 帮您认出药名和用法</p>
+      </div>
+
+      <article class="big-card photo-card">
+        <div class="photo-stage">
+          <label class="photo-shoot" for="photoInput">
+            <span class="photo-camera" aria-hidden="true"></span>
+            <span class="photo-hint">点这里拍照 / 选照片</span>
+          </label>
+          <input type="file" id="photoInput" accept="image/*" capture="environment" hidden />
+          <p class="photo-tip">拍清楚药盒正面的字，多盒药可以放在一起拍</p>
+          <div class="photo-actions">
+            <button class="btn btn-primary" id="cameraBtn" type="button">打开摄像头拍照</button>
+            <button class="btn btn-ghost" id="demoBtn" type="button">试试示例照片</button>
+            <a class="hub-guide-link" href="./elder-medicine.html?v=35">识别不了?让家人手动录药单</a>
+          </div>
+
+          <div class="camera-box" id="cameraBox" hidden>
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <div class="camera-actions">
+              <button class="btn btn-primary" id="cameraShootBtn" type="button">就这张,拍</button>
+              <button class="btn btn-ghost" id="cameraCloseBtn" type="button">不拍了</button>
+            </div>
+            <p class="photo-tip">把药盒正面的字对准镜头,拍清楚一点</p>
+          </div>
+        </div>
+
+        <div class="photo-result" id="photoResult" hidden>
+          <div class="photo-progress" id="photoProgress" hidden>
+            <span class="photo-thinking">AI 正在看照片，请稍候……</span>
+          </div>
+
+          <ul class="recog-list" id="recogList"></ul>
+
+          <div class="warn-card" id="photoWarnings" hidden></div>
+
+          <div class="medins-tip">医保信息仅供科普参考:最终能不能报销,要看参保地、就诊机构和当地最新医保政策。</div>
+          <a class="btn btn-ghost" id="pharmacyBtn" href="https://fuwu.nhsa.gov.cn" target="_blank" rel="noopener">查附近定点药店(国家医保服务平台)</a>
+          <p class="medins-tip">官方平台仅查询定点资格,不代表当前有货;以平台实时信息为准。</p>
+
+          <div class="speak-row">
+            <button class="btn btn-primary" id="confirmBtn" type="button">确认入库</button>
+            <button class="btn btn-ghost" id="rephotoBtn" type="button">重新拍</button>
+            <a class="btn btn-jade" id="gotoMedBtn" href="./elder-medicine.html?v=35">去用药提醒</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./app.js?v=35"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用药提醒 - 聆护</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css?v=35" />
+</head>
+<body data-page="elder-medicine">
+  <main class="page">
+    <header class="masthead">
+      <nav class="nav-links">
+        <a class="back-link" href="./elder.html?v=35">返回</a>
+      </nav>
+      <div class="brand-lockup">
+        <div class="brand-pill">用药提醒</div>
+        <div class="brand-rule" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <section class="module">
+      <div class="module-head">
+        <span class="kicker">壹 · 用药提醒</span>
+        <h2>今天的药</h2>
+        <p class="module-sub">老人先问一问，照护人再补齐，药单和记录都会留在这里</p>
+      </div>
+
+      <article class="big-card">
+        <ul class="med-list" id="medList" aria-live="polite"></ul>
+
+        <div class="empty" id="medEmpty" hidden>
+          <strong>今天还没有药单</strong>
+          <span>家里人不在身边也没关系，您可以先去问健康，或者让照护人稍后补齐。</span>
+          <div class="empty-actions">
+            <a class="btn med-empty-ask" href="./elder-health.html?v=35">去问健康</a>
+          </div>
+        </div>
+
+      <div class="speak-row">
+        <button class="btn btn-primary" id="speakAllBtn" type="button">
+          <span class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          播报今天的药
+        </button>
+        
+      </div>
+
+      <article class="record-panel" id="recordPanel">
+        <div class="record-head">
+          <div>
+            <span class="kicker">贰 · 用药记录</span>
+            <h3>今天已经记了几次</h3>
+            <p class="record-sub">点药单右侧的“吃过了”，就会留在这里</p>
+          </div>
+          <span class="record-count" id="recordCount">0 条</span>
+        </div>
+
+        <ul class="record-list" id="recordList" aria-live="polite"></ul>
+        <div class="empty record-empty" id="recordEmpty" hidden>
+          <strong>还没有用药记录</strong>
+          <span>先点上面的“吃过了”，这里就会出现今天的服药时间</span>
+        </div>
+      </article>
+    </article>
+  </section>
+</main>
+
+  <script src="./app.js?v=35"></script>
+</body>
+</html>

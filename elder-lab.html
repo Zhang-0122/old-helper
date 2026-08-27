@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>健康档案 - 聆护</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css?v=35" />
+</head>
+<body data-page="elder-lab">
+  <main class="page">
+    <header class="masthead">
+      <nav class="nav-links">
+        <a class="back-link" href="./elder.html?v=35">返回</a>
+      </nav>
+      <div class="brand-lockup">
+        <div class="brand-pill">健康档案</div>
+        <div class="brand-rule" aria-hidden="true"></div>
+      </div>
+    </header>
+
+    <section class="module">
+      <div class="module-head">
+        <span class="kicker">肆 · 健康档案</span>
+        <h2>拍张化验单，帮您看懂</h2>
+        <p class="module-sub">指标有异常会标红，还会用家乡话讲给您听</p>
+      </div>
+
+      <article class="big-card lab-card">
+        <label class="photo-shoot" for="labInput">
+          <span class="photo-hint">点这里拍化验单 / 选照片</span>
+        </label>
+        <input type="file" id="labInput" accept="image/*" capture="environment" hidden />
+        <p class="photo-tip">把化验单铺平拍清楚，检查结果那一栏最重要</p>
+
+        <div class="lab-progress" id="labProgress" hidden>AI 正在看化验单，请稍候……</div>
+
+        <ul class="lab-list" id="labList" aria-live="polite"></ul>
+
+        <div class="speak-row">
+          <button class="btn btn-primary" id="labSpeakBtn" type="button" hidden>播报异常项</button>
+          <button class="btn btn-ghost" id="labSaveBtn" type="button" hidden>存入档案</button>
+        </div>
+      </article>
+
+      <article class="big-card">
+        <div class="module-head">
+          <span class="kicker">复诊摘要 · 给医生看</span>
+          <h3>一键生成，拿给医生就明白</h3>
+          <p class="module-sub">用药清单 + 今日执行情况 + 近期异常，医生一看就懂</p>
+        </div>
+        <button class="btn btn-primary" id="summaryBtn" type="button">生成复诊摘要</button>
+        <div class="summary-box" id="summaryBox" hidden></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./app.js?v=35"></script>
+</body>
+</html>
